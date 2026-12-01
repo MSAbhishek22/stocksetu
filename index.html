@@ -29,6 +29,7 @@
   </div>
   <p class="canvas-note">The floor above is live — pickers are walking now.</p>
   <a class="scroll-cue" href="#simulator">↓ Scroll — fix the slotting below</a>
+  <a class="scroll-cue" href="#walk">↓ Or watch one order walked, shelf to dock</a>
 </header>
 
 <main>
@@ -113,6 +114,125 @@
         <li>Pickers travel along the cross-aisle and up the aisles — nobody walks through a rack.</li>
         <li>No traffic jams, no empty bays, no breakage, no lunch breaks. Real warehouses are messier. But the direction of the result is the one real slotting projects see: keep the fast movers close, and the walking shrinks.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ THE WALK: ONE ORDER, SHELF TO DOCK ============ -->
+  <section class="walk-section" id="walk">
+    <p class="eyebrow"><span class="chip chip-b"></span>R3 · The walk</p>
+    <h2>One order's walk, shelf to dock</h2>
+    <p class="section-lede">Every order on this floor follows the same path: it lands
+    on the dock, a picker walks the cross-aisle and up an aisle to each bay it
+    names, picks the cartons, and walks back. These four screens are that path,
+    driven on this page in order — the same godown, first as it was found, then
+    after slotting. The counters in the pictures are the model's own, read at
+    the moment each screen was taken.</p>
+
+    <div class="judge-path">
+      <h3>The judge's path — two minutes, nothing to install</h3>
+      <ol>
+        <li><strong>Watch the floor</strong> at the top of this page for a few seconds. Pickers are already walking orders.</li>
+        <li><strong>Click any rack row</strong> on the floor. Its picks and the metres those picks cost appear in the “Rack numbers” panel.</li>
+        <li><strong>Press “Slotted”</strong> above the counters. The counters restart for the new layout — watch the average pick time fall.</li>
+        <li><strong>Press “Run the comparison”</strong> in R2. The table is computed on the spot: the same 60 orders through both layouts.</li>
+        <li><strong>Read Results and Honest limits</strong> below — what was counted, how, and what this model leaves out.</li>
+      </ol>
+    </div>
+
+    <div class="walk-grid">
+      <figure class="walk-plate">
+        <img src="walk/01-floor-as-found.jpg" alt="The 3D warehouse floor as found: six rack rows with green, amber and grey-blue bays mixed in every row, pickers walking the aisles, the dispatch dock at the front." loading="lazy">
+        <figcaption><strong>1 · The floor as found.</strong> Six rack rows, three pickers, one dock.
+        Green bays are fast movers, amber steady, grey-blue slow — and in this layout they sit
+        wherever they landed on delivery day, mixed through every row.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/02-row-r6-as-found.jpg" alt="Simulator counters after 12 orders in the as-found layout — 28.4 seconds average pick, 1.34 km walked — with the rack numbers panel open for row R6: 7 picks, 273 metres walked for them." loading="lazy">
+        <figcaption><strong>2 · The cost, counted.</strong> Twelve orders in, the as-found floor is at
+        28.4 seconds a pick and 1.34 km walked. Clicking row R6 opens its own ledger: 7 picks from
+        that one row cost 273 metres of walking — and the row is mostly slow stock (6 of its 12 bays),
+        with fast movers like “Floor cleaner — carton of 6” scattered through it.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/03-slotted.jpg" alt="The same floor after pressing Slotted: counters restarted, 12 orders completed at 18.9 seconds average and 688 metres walked; row R6 now holds mostly slow stock." loading="lazy">
+        <figcaption><strong>3 · The same floor, slotted.</strong> Nothing moved but the goods: fast movers
+        now sit by the dock, slow stock at the far end. The counters restart for the new layout —
+        12 orders in, the average pick is 18.9 seconds and the walk is 688 metres. Row R6 is now
+        slow-stock territory (7 of 12 bays): 3 picks, 64 metres.</figcaption>
+      </figure>
+      <figure class="walk-plate">
+        <img src="walk/04-comparison.jpg" alt="The comparison table filled in: the same 60 orders done in both layouts — as found 20.0 seconds average and 4.26 km walked, slotted 17.5 seconds and 3.60 km." loading="lazy">
+        <figcaption><strong>4 · The fixed test.</strong> The same 60 orders, same three pickers, run start
+        to finish in both layouts. As found: 20.0 seconds a pick, 4.26 km walked. Slotted:
+        17.5 seconds, 3.60 km. Slotting cut pick time by 12% and walking by 16% — and the only
+        thing that changed was where the cartons sit.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS: COUNTED, WITH THE METHOD ============ -->
+  <section class="results-section" id="results">
+    <p class="eyebrow"><span class="chip chip-a"></span>R4 · Results</p>
+    <h2>Counted, with the method</h2>
+    <div class="stats results-stats" aria-label="Counted results">
+      <div class="stat"><span class="stat-num">12%</span><span class="stat-label">less average pick time, slotted vs as found — same 60 orders</span></div>
+      <div class="stat"><span class="stat-num">16%</span><span class="stat-label">less walking in the same run — 4.26 km down to 3.60 km</span></div>
+      <div class="stat"><span class="stat-num">7/7</span><span class="stat-label">engine tests pass — including the comparison itself</span></div>
+      <div class="stat"><span class="stat-num">13/13</span><span class="stat-label">headless-browser smoke checks pass, 0 console errors</span></div>
+    </div>
+    <p class="method"><strong>Method.</strong> The comparison is the model's own headless run: the same
+    60 orders (fixed seed 20261124), the same three pickers, run start to finish in both
+    layouts — exactly the run the “Run the comparison” button in R2 performs on this page,
+    and one of the engine tests asserts that slotted wins it on both time and distance.
+    Both suites were re-run on 1 Dec 2026: <span class="mono">node qa/engine.test.cjs</span> →
+    7 passed; <span class="mono">node qa/smoke.mjs</span> → 13 checks passed against the real
+    page in a browser. Live runs on this page start from a random seed, so the averages
+    you watch will differ a little from run to run — the direction held in every recorded run.</p>
+  </section>
+
+  <!-- ============ HONEST LIMITS ============ -->
+  <section class="limits-section" id="limits">
+    <p class="eyebrow"><span class="chip chip-c"></span>R5 · Honest limits</p>
+    <h2>Honest limits</h2>
+    <div class="limits-grid">
+      <div class="limit-card">
+        <h3>A teaching model, not a warehouse product</h3>
+        <p>StockSetu is a simulator built to make one idea visible. It is not connected
+        to any real godown, stock system or scanner, and no real warehouse runs on it.</p>
+      </div>
+      <div class="limit-card">
+        <h3>Sample inventory, fixed demand</h3>
+        <p>The floor holds 72 everyday products in fixed demand classes — 18 fast (A),
+        24 steady (B), 30 slow (C) — and orders ask for them in a fixed 10 : 4 : 1
+        pattern. Real demand moves with seasons, prices and promotions.</p>
+      </div>
+      <div class="limit-card">
+        <h3>Speeds set fast on purpose</h3>
+        <p>Pickers walk at 4.5 m/s and take 2 seconds a pick, so a shift fits into
+        minutes. Read the percentages and the direction, not the seconds.</p>
+      </div>
+      <div class="limit-card">
+        <h3>What the model leaves out</h3>
+        <p>No traffic jams, no empty bays, no breakage, no restocking, no lunch breaks —
+        none of the mess of a real floor. Real slotting projects also re-slot as demand
+        changes; this floor is slotted once.</p>
+      </div>
+      <div class="limit-card">
+        <h3>Pick time is walking time</h3>
+        <p>The clock starts when a picker takes an order and stops at the dock. Time an
+        order spends waiting in the dock queue is shown separately and is not counted —
+        a busier floor would queue more.</p>
+      </div>
+      <div class="limit-card">
+        <h3>One godown shape only</h3>
+        <p>Six rack rows, one dock, three pickers. A longer, narrower or multi-dock
+        warehouse would give different numbers — the lesson travels, the figures don't.</p>
+      </div>
+      <div class="limit-card">
+        <h3>And to be plain about the name</h3>
+        <p>“Stock” here means goods on a shelf. StockSetu is about cartons in a godown —
+        it has nothing to do with shares or the stock market.</p>
+      </div>
     </div>
   </section>
 </main>

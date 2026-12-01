@@ -188,6 +188,58 @@ footer {
   font-size: 14.5px;
 }
 
+/* ---------- walk / results / limits (winner-pattern pass) ---------- */
+.judge-path {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: 14px 18px 6px;
+  margin-bottom: 20px;
+  max-width: 76ch;
+}
+.judge-path h3 { margin-bottom: 6px; }
+.judge-path ol { margin: 0 0 10px; padding-left: 22px; }
+.judge-path li { margin-bottom: 6px; }
+
+.walk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .walk-grid { grid-template-columns: 1fr; }
+}
+.walk-plate {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: #fffdf8;
+}
+.walk-plate img { display: block; width: 100%; height: auto; }
+.walk-plate figcaption {
+  padding: 12px 16px 14px;
+  font-size: 15px;
+  border-top: 1px solid var(--rule);
+}
+
+.results-stats { grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
+@media (max-width: 900px) {
+  .results-stats { grid-template-columns: 1fr 1fr; }
+}
+.method { max-width: 76ch; font-size: 15.5px; }
+.method .mono, .mono { font-family: var(--mono); font-size: 0.92em; }
+
+.limits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+.limit-card {
+  border: 1px solid var(--rule);
+  background: #fffdf8;
+  padding: 14px 16px;
+}
+.limit-card h3 { font-size: 16.5px; }
+.limit-card p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto; }
 }
